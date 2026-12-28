@@ -1,0 +1,24 @@
+{
+  "mode": "SIMULATE",
+  "robot": {
+    "model": "UNSPECIFIED",
+    "ros2_distro": "UNSPECIFIED",
+    "max_speed_mps": 0
+  },
+  "photonics": {
+    "source_type": "UNSPECIFIED",
+    "wavelength_nm": null,
+    "optical_power_mw": null,
+    "laser_enabled": false
+  },
+  "opencaw": {
+    "enabled": false,
+    "api_contract": "NOT_PROVIDED",
+    "endpoint": null
+  },
+  "safety": {
+    "physical_actuation_enabled": false,
+    "require_operator_approval": true,
+    "require_independent_estop": true
+  }
+}
