@@ -1,0 +1,8 @@
+Loading model: edge_ai_model.onnx
+Model edge_ai_model.onnx loaded successfully.
+Configuring EdgeAIManager with options:
+  quantization = int8
+  device = CPU
+Processing input of length: 11
+Processing complete.
+Output result: IAegdEolleH
