@@ -1,0 +1,2 @@
+Import-Module (Join-Path $PSScriptRoot 'PhotonicTopology.psm1') -Force
+[pscustomobject]@{DelaySeconds=Get-PropagationDelay 1.0 1000; HcfReduction=Get-HcfDelayReduction 1.0 1.47; Amdahl=Get-AmdahlSpeedup 0.5 10; LinkMetric=Get-HeuristicLinkMetric 0.30 0.794 1.0 0.00038; ThermalOccupation=Get-ThermalOccupation 5e9 0.02; ParityEmpty=Get-MajoranaParity 0; LinkSuccess=Get-LinkSuccess 0.3 0.3 0.9 0.8 0.9 0.99} | Format-List
