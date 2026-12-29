@@ -1,0 +1,10 @@
+// Execute the two management commands separately, only in an authorized database.
+.create table PhotonicTopologyRuns (schema_version:int, run_id:string, timestamp_utc:datetime, evidence_kind:string, backend:string, shots:int, fiber:dynamic, mosaic:dynamic, transduction_link:dynamic, terminal:dynamic, circuits:dynamic)
+
+.create table PhotonicTopologyRuns ingestion json mapping 'PhotonicRunV1' '[{"column":"schema_version","Properties":{"Path":"$.schema_version"}},{"column":"run_id","Properties":{"Path":"$.run_id"}},{"column":"timestamp_utc","Properties":{"Path":"$.timestamp_utc"}},{"column":"evidence_kind","Properties":{"Path":"$.evidence_kind"}},{"column":"backend","Properties":{"Path":"$.backend"}},{"column":"shots","Properties":{"Path":"$.shots"}},{"column":"fiber","Properties":{"Path":"$.fiber"}},{"column":"mosaic","Properties":{"Path":"$.mosaic"}},{"column":"transduction_link","Properties":{"Path":"$.transduction_link"}},{"column":"terminal","Properties":{"Path":"$.terminal"}},{"column":"circuits","Properties":{"Path":"$.circuits"}}]'
+
+PhotonicTopologyRuns
+| where schema_version == 1 and evidence_kind == 'simulation_with_illustrative_inputs'
+| extend delay_us = 1e6 * todouble(fiber.delay_s), gross_gbps = 1e-9 * todouble(mosaic.gross_bps), success = todouble(transduction_link.success_probability), plus_fidelity = todouble(transduction_link.plus_fidelity_dephasing_only)
+| project timestamp_utc, run_id, backend, shots, delay_us, gross_gbps, success, plus_fidelity
+| order by timestamp_utc desc

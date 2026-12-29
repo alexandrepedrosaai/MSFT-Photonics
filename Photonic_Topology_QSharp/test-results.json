@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "targeted_checks": 32,
+  "generated_assertions": 7200,
+  "braid_outcomes": {
+    "00": 514,
+    "11": 510
+  },
+  "dual_rail_outcomes": {
+    "0001": 176,
+    "0010": 420,
+    "1000": 428
+  },
+  "dark_passage_outcomes": {
+    "001": 254,
+    "010": 1,
+    "100": 1
+  }
+}
