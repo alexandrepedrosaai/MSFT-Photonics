@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36978794/README.md)
 # 02-physical-constants
 
 Topic-specific synthetic parameter sweep for **hcf**.
